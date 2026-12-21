@@ -11,6 +11,10 @@ void main() {
     expect(find.text('Arithmetic operations'), findsOneWidget);
     expect(find.text('Simple interest'), findsOneWidget);
     expect(find.text('Student details'), findsOneWidget);
+    expect(find.text('Circle'), findsOneWidget);
+    expect(find.text('Arithmetic'), findsOneWidget);
+    expect(find.text('Interest'), findsOneWidget);
+    expect(find.text('Students'), findsOneWidget);
   });
 
   testWidgets('calculates the area of a circle', (tester) async {
@@ -36,9 +40,7 @@ void main() {
     await tester.pump();
     expect(find.text('Result: 14.00'), findsOneWidget);
 
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Simple interest'));
+    await tester.tap(find.text('Interest'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).at(0), '1000');
     await tester.enterText(find.byType(TextField).at(1), '5');

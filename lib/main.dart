@@ -23,4 +23,3 @@ class ClassworkApp extends StatelessWidget {
     );
   }
 }
-
