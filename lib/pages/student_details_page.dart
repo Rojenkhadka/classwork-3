@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 class StudentDetailsPage extends StatefulWidget {
-  const StudentDetailsPage({super.key});
+  const StudentDetailsPage({super.key, this.onBack});
+
+  final VoidCallback? onBack;
 
   @override
   State<StudentDetailsPage> createState() => _StudentDetailsPageState();
@@ -55,7 +57,16 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Student details')),
+      appBar: AppBar(
+        title: const Text('Student details'),
+        leading: widget.onBack == null
+            ? null
+            : IconButton(
+                tooltip: 'Back to dashboard',
+                onPressed: widget.onBack,
+                icon: const Icon(Icons.arrow_back),
+              ),
+      ),
       body: _students.isEmpty
           ? const Center(child: Text('No students to display.'))
           : ListView.separated(

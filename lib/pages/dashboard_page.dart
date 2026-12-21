@@ -20,27 +20,37 @@ class _DashboardPageState extends State<DashboardPage> {
       title: 'Area of a circle',
       description: 'Calculate an area using the radius',
       icon: Icons.circle_outlined,
-      page: CircleAreaPage(),
     ),
     _DashboardTool(
       title: 'Arithmetic operations',
       description: 'Add, subtract, multiply, or divide',
       icon: Icons.calculate_outlined,
-      page: ArithmeticPage(),
     ),
     _DashboardTool(
       title: 'Simple interest',
       description: 'Calculate interest on a principal amount',
       icon: Icons.savings_outlined,
-      page: SimpleInterestPage(),
     ),
     _DashboardTool(
       title: 'Student details',
       description: 'View and manage student records',
       icon: Icons.school_outlined,
-      page: StudentDetailsPage(),
     ),
   ];
+
+  void _showDashboard() {
+    setState(() => _selectedIndex = null);
+  }
+
+  Widget _buildPage(int index) {
+    return switch (index) {
+      0 => CircleAreaPage(onBack: _showDashboard),
+      1 => ArithmeticPage(onBack: _showDashboard),
+      2 => SimpleInterestPage(onBack: _showDashboard),
+      3 => StudentDetailsPage(onBack: _showDashboard),
+      _ => throw RangeError.index(index, _tools),
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +94,7 @@ class _DashboardPageState extends State<DashboardPage> {
             )
           : IndexedStack(
               index: _selectedIndex,
-              children: _tools.map((tool) => tool.page).toList(),
+              children: List.generate(_tools.length, _buildPage),
             ),
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
@@ -118,11 +128,9 @@ class _DashboardTool {
     required this.title,
     required this.description,
     required this.icon,
-    required this.page,
   });
 
   final String title;
   final String description;
   final IconData icon;
-  final Widget page;
 }

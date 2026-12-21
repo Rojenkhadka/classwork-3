@@ -7,17 +7,28 @@ class CalculatorScaffold extends StatelessWidget {
     required this.fields,
     required this.onCalculate,
     required this.result,
+    this.onBack,
   });
 
   final String title;
   final List<Widget> fields;
   final VoidCallback onCalculate;
   final String? result;
+  final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(
+        title: Text(title),
+        leading: onBack == null
+            ? null
+            : IconButton(
+                tooltip: 'Back to dashboard',
+                onPressed: onBack,
+                icon: const Icon(Icons.arrow_back),
+              ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [

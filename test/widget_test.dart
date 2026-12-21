@@ -27,6 +27,10 @@ void main() {
     await tester.pump();
 
     expect(find.text('Area: 78.54'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Back to dashboard'));
+    await tester.pumpAndSettle();
+    expect(find.text('Dashboard'), findsOneWidget);
   });
 
   testWidgets('calculates arithmetic and simple interest', (tester) async {

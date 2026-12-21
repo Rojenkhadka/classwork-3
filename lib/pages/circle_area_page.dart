@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import '../widgets/calculator_scaffold.dart';
 
 class CircleAreaPage extends StatefulWidget {
-  const CircleAreaPage({super.key});
+  const CircleAreaPage({super.key, this.onBack});
+
+  final VoidCallback? onBack;
 
   @override
   State<CircleAreaPage> createState() => _CircleAreaPageState();
@@ -37,6 +39,7 @@ class _CircleAreaPageState extends State<CircleAreaPage> {
       fields: [numberField(_radiusController, 'Radius')],
       onCalculate: _calculate,
       result: _result,
+      onBack: widget.onBack,
     );
   }
 }

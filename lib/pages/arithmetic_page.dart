@@ -3,7 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../widgets/calculator_scaffold.dart';
 
 class ArithmeticPage extends StatefulWidget {
-  const ArithmeticPage({super.key});
+  const ArithmeticPage({super.key, this.onBack});
+
+  final VoidCallback? onBack;
 
   @override
   State<ArithmeticPage> createState() => _ArithmeticPageState();
@@ -70,6 +72,7 @@ class _ArithmeticPageState extends State<ArithmeticPage> {
       ],
       onCalculate: _calculate,
       result: _result,
+      onBack: widget.onBack,
     );
   }
 }

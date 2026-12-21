@@ -3,7 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../widgets/calculator_scaffold.dart';
 
 class SimpleInterestPage extends StatefulWidget {
-  const SimpleInterestPage({super.key});
+  const SimpleInterestPage({super.key, this.onBack});
+
+  final VoidCallback? onBack;
 
   @override
   State<SimpleInterestPage> createState() => _SimpleInterestPageState();
@@ -48,6 +50,7 @@ class _SimpleInterestPageState extends State<SimpleInterestPage> {
       ],
       onCalculate: _calculate,
       result: _result,
+      onBack: widget.onBack,
     );
   }
 }
